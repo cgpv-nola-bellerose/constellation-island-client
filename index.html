@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Constellation Island!</title>
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="top-bar" class="flex space">
+        <svg id="profile-button" onclick="showProfile()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M320 312C386.3 312 440 258.3 440 192C440 125.7 386.3 72 320 72C253.7 72 200 125.7 200 192C200 258.3 253.7 312 320 312zM290.3 368C191.8 368 112 447.8 112 546.3C112 562.7 125.3 576 141.7 576L498.3 576C514.7 576 528 562.7 528 546.3C528 447.8 448.2 368 349.7 368L290.3 368z"/></svg>
+        <div class="constellation-container" onclick="showConstellation()" id="constellation-container"></div>
+
+    </div>
+    <div id="profile-window" class="window-bg hidden span-w span-h">
+        <div id="profile-window-edit" class="window foreground hidden no-event">
+            <div id="profile-visualizer-container">
+                <img id="img-visualizer" src="https://i.pinimg.com/1200x/08/0a/85/080a85c3f001060fe312a63cc265bd00.jpg" onerror="this.src='https://i.pinimg.com/1200x/08/0a/85/080a85c3f001060fe312a63cc265bd00.jpg'" alt="Could not load this image.">
+                <div class="flex-col">
+                    <div class="flex items-center">
+                        <h2 class="title">Nola</h2>
+                        <div class="constellation-container" id="v-constellation">FAILED TO LOAD CONSTELLATION</div>
+                    </div>
+                    <p class="handwritten" id="v-quote">Can't you see that you're lost?</p>
+                </div>
+            </div>
+            <form class="flex-col">
+                <div class="flex flex-wrap">
+                    <div class="form-input-pair">
+                        <label for="img-link">Image link</label>
+                        <p class="tooltip">Only use Pinterest or Imgur links!!</p>
+                        <input onchange="validateLink()" type="text" id="i-img-link" name="img-link">
+                        <p class="hidden tooltip error" id="img-link-error"></p>
+                    </div>
+                    <div class="form-input-pair">
+                        <label for="constellation">Constellation</label>
+                        <p class="tooltip">This is purely cosmetic.</p>
+                        <select name="constellation" id="i-constellation">
+                            <option id="o-default" value="default">None</option>
+                            <option id="o-aquarius" value="aquarius">Aquarius</option>
+                            <option id="o-aries" value="aries">Aries</option>
+                            <option id="o-cancer" value="cancer">Cancer</option>
+                            <option id="o-capricorn" value="capricorn">Capricorn</option>
+                            <option id="o-gemini" value="gemini">Gemini</option>
+                            <option id="o-leo" value="leo">Leo</option>
+                            <option id="o-libra" value="libra">Libra</option>
+                            <option id="o-pisces" value="pisces">Pisces</option>
+                            <option id="o-sagittarius" value="sagittarius">Sagittarius</option>
+                            <option id="o-scorpio" value="scorpio">Scorpio</option>
+                            <option id="o-taurus" value="taurus">Taurus</option>
+                            <option id="o-virgo" value="virgo">Virgo</option>
+                        </select>
+                    </div>
+                    <div class="form-input-pair">
+                        <label for="quote">Quote</label>
+                        <p class="tooltip">The little text to be shown under your profile...</p>
+                        <input type="text" name="quote" id="i-quote">
+                    </div>
+                </div>
+                <div class="flex items-center  space-between h-5">
+                    <div class="p-0 m-0 align-self-end">
+                        <div class="button m-0" onclick="logout()">Logout</div>
+                    </div>
+                    <div class="p-0 m-0 align-self-end">
+                        <div class="button confirm m-0" onclick="updateProfile()">Confirm</div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div id="profile-window-login" class="window foreground hidden no-event">
+            <div class="input-pair">
+                <label for="username">Username</label>
+                <input type="text" name="username" value="" id="i-login-username">
+            </div>
+            <div class="input-pair">
+                <label for="password">Password</label>
+                <input type="password" name="password" value="" id="i-login-password">
+            </div>
+            <div>
+                <p class="button" onclick="login()">Login</p>
+                <p class="button" onclick="register()">Register</p>
+            </div>
+        </div>
+    </div>
+    <div id="constellation-window" class="window-bg hidden span-w span-h">
+        <div id="constellation-form" class="window hidden foreground no-event flex flex-col">
+            <div class="top-left-x" onclick="hideAll()">X</div>
+            <form>
+                <div class="form-input-pair">
+                    <label for="name">Name</label>
+                    <p class="tooltip">Give a nice name to your constellation :3</p>
+                    <input type="text">
+                </div>
+                <div class="flex space-between">
+                    <p class="button" onclick="setConstellationWindow('list')">Cancel</p>
+                    <p class="button">Create</p>
+                </div>
+            </form>
+        </div>
+        <div id="constellation-list" class="window foreground no-event flex flex-col">
+            <div class="top-left-x" onclick="hideAll()">X</div>
+            <div class="flex space-between">
+                <h2 class="title">Constellations in your sky</h2>
+                <p class="button" onclick="setConstellationWindow('form')">Create new</p>
+            </div>
+            <div id="constellation-list-container">
+                <!--constellation list-->
+            </div>
+        </div>
+    </div>
+    <div id="page-container">
+        <div id="side-bar">
+            <h1 class="title center-text">Hideaway</h1>
+            <div id="info-box">
+                <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm71 135c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
+                    <img class="icon" src="">
+                </div>
+                <div class="info">
+                    <h2 class="title" id="d-name"></h2>
+                    <div>
+                        <div>
+                            <p>Energy:</p>
+                            <p id="d-energy"></p>
+                        </div>
+                        <div>
+                            <p>State:</p>
+                            <p id="d-state"></p>
+                        </div>
+                        <div>
+                            <p>Position:</p>
+                            <p id="d-position"></p>
+                        </div>
+                        <div>
+                            <p>Next update:</p>
+                            <p id="d-update"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="constellation">
+            <div id="star-container">
+
+            </div>
+        </div>
+    </div>
+
+    <div id="msg-board">
+        <p></p>
+    </div>
+
+    <script src="./js/client_mgr.js"></script>
+    <script src="./js/star_mgr.js"></script>
+    <script src="./js/profile_mgr.js"></script>
+    <script src="./js/websocket.js"></script>
+</body>
+</html>
